@@ -87,24 +87,23 @@
     <!-- 배경 파티클 캔버스 (은은한 백그라운드 디자인) -->
     <canvas id="bg-particles" class="fixed inset-0 pointer-events-none z-0 opacity-40 dark:opacity-25"></canvas>
 
-    <!-- Navigation Bar (모든 페이지에 고정되는 공통 모듈) -->
+    <!-- Navigation Bar -->
     <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-900 transition-all duration-300">
         <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
             <a href="#home" class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white hover:text-brand transition-colors">
                 <span class="text-2xl animate-wave inline-block">🦎</span>
-                <span class="tracking-tight">DEV <span class="text-brand">천승환</span></span>
+                <span class="tracking-tight">IAM</span>
             </a>
             
-            <!-- MPA 데스크탑 네비게이션 (해시 기반 동적 이동/클래스 바인딩) -->
+            <!-- MPA 데스크탑 네비게이션 -->
             <nav class="hidden md:flex items-center gap-8 font-medium">
                 <a href="#home" id="nav-home" class="nav-link text-slate-600 dark:text-slate-400 hover:text-brand transition-colors py-1 border-b-2 border-transparent">홈</a>
                 <a href="#gallery" id="nav-gallery" class="nav-link text-slate-600 dark:text-slate-400 hover:text-brand transition-colors py-1 border-b-2 border-transparent">김마뱀 도감</a>
                 <a href="#guestbook" id="nav-guestbook" class="nav-link text-slate-600 dark:text-slate-400 hover:text-brand transition-colors py-1 border-b-2 border-transparent">방명록 & 놀이터</a>
             </nav>
 
-            <!-- 컨트롤 단추 모음 (다크모드 토글러 포함) -->
+            <!-- 컨트롤 단추 모음 -->
             <div class="flex items-center gap-3">
-                <!-- 다크모드/라이트모드 스위치 버튼 -->
                 <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all" title="테마 변경">
                     <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
                 </button>
@@ -115,7 +114,7 @@
         </div>
     </header>
 
-    <!-- main 컨텐츠 홀더 (모든 가상 페이지가 렌더링되는 허브) -->
+    <!-- main 컨텐츠 홀더 -->
     <main class="flex-grow z-10 relative pt-16">
 
         <!-- ==============================================
@@ -127,7 +126,7 @@
                 <div class="max-w-4xl mx-auto px-4 text-center z-10">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-light dark:bg-brand-dark/50 text-brand text-xs font-bold tracking-wider uppercase mb-6 border border-brand/10 animate-pulse-soft">
                         <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
-                        SSAFY 16期 DEVELOPER
+                        Introduce
                     </div>
 
                     <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight mb-8">
@@ -168,7 +167,7 @@
                                     </div>
                                     <div>
                                         <h3 class="text-xl font-bold text-slate-900 dark:text-white">천승환</h3>
-                                        <p class="text-brand text-sm font-medium">SSAFY 16기 클래스메이트 & 자바 스프링 예비 개발자</p>
+                                        <p class="text-brand text-sm font-medium">SSAFY 16기 10반 & 자바 스프링 개발자</p>
                                     </div>
                                 </div>
 
@@ -188,14 +187,14 @@
                                     <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 flex items-start gap-3">
                                         <span class="text-2xl mt-0.5">🎧</span>
                                         <div>
-                                            <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm">로파이 집중 매니아</h4>
-                                            <p class="text-xs text-slate-500 mt-1">집중이 필요할 때면 잔잔하고 조화로운 로파이 비트를 항상 켜둡니다.</p>
+                                            <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm">팝송 감성 매니아</h4>
+                                            <p class="text-xs text-slate-500 mt-1">감미롭고 트렌디한 팝송 플레이리스트로 코딩 집중력을 끌어올립니다.</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- 상세 인적사항 테이블 대용 그리드 -->
+                            <!-- 상세 인적사항 상세 그리드 -->
                             <div class="border-t border-slate-100 dark:border-slate-800 pt-6 grid grid-cols-4 gap-2 text-center text-xs">
                                 <div>
                                     <div class="text-slate-400 font-semibold uppercase">나이 / 거주지</div>
@@ -234,7 +233,7 @@
                                         </div>
                                     </div>
                                     <div>
-                                        <h4 id="song-title" class="font-bold text-slate-100 text-base">클래스메이트 응원 로파이</h4>
+                                        <h4 id="song-title" class="font-bold text-slate-100 text-base">플레이리스트</h4>
                                         <p id="song-artist" class="text-slate-400 text-xs mt-1">Playlist by 천승환</p>
                                         <span class="inline-block mt-2 text-[10px] text-brand border border-brand/20 px-1.5 py-0.5 rounded">집중 사운드</span>
                                     </div>
@@ -253,7 +252,7 @@
                                 </div>
                             </div>
 
-                            <!-- 플레이어 재생 관련 슬라이더 컨트롤 -->
+                            <!-- 플레이어 재생 슬라이더 및 컨트롤 -->
                             <div class="z-10">
                                 <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
                                     <span id="current-time">0:00</span>
@@ -312,7 +311,7 @@
                 </div>
             </section>
 
-            <!-- 인터랙티브 타임라인 (SSAFY 16기 로드맵 & 목표) -->
+            <!-- 인터랙티브 타임라인 -->
             <section class="py-20 bg-slate-50 dark:bg-slate-900/40 border-t border-slate-100 dark:border-slate-900">
                 <div class="max-w-4xl mx-auto px-4">
                     <div class="text-center mb-16">
@@ -331,7 +330,7 @@
                                 <div class="text-xs text-brand font-bold">1학기 초반</div>
                             </div>
                             <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm">
-                                <h4 class="font-bold text-slate-900 dark:text-white text-lg">자바 & 웹 아키텍처 기본 다지기</h4>
+                                <h4 class="font-bold text-slate-900 dark:text-white text-lg">알고리즘 부수기 & 웹 아키텍처 기본 다지기</h4>
                                 <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">
                                     알고리즘 해결력을 탄탄히 갖춤과 동시에, 서블릿/Spring MVC 프레임워크의 동작 방식을 밑바닥 원리부터 완전히 이해하는 데 깊게 몰두합니다.
                                 </p>
@@ -382,7 +381,7 @@
                         <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-light dark:bg-brand-dark/50 text-brand text-2xl mb-3">🦎</div>
                         <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">김마뱀 성장 도감</h2>
                         <div class="w-12 h-1 bg-brand mx-auto mt-3 rounded-full"></div>
-                        <p class="text-slate-500 dark:text-slate-400 mt-4">승환이와 매일 함께 동거동락하는 귀여운 크레스티드 게코 '김마뱀'의 리얼한 일상 사진 컬렉션입니다.</p>
+                        <p class="text-slate-500 dark:text-slate-400 mt-4">저와 매일 함께 동거동락하는 귀여운 크레스티드 게코 '김마뱀'의 일상 사진입니다.</p>
                     </div>
 
                     <!-- 갤러리 그리드 리스트 (총 5컷) -->
@@ -467,7 +466,7 @@
              [PAGE 3] GUESTBOOK VIEW
              ============================================== -->
         <div id="view-guestbook" class="page-view page-fade-in hidden">
-            <!-- 미니게임 게이미피케이션 (김마뱀 키우기) -->
+            <!-- 미니게임 게이미피케이션 (김마뱀 키우기 업그레이드 버전) -->
             <section class="py-12 bg-gradient-to-b from-slate-50 to-white dark:from-slate-950 dark:to-slate-900">
                 <div class="max-w-4xl mx-auto px-4">
                     <div class="text-center mb-8">
@@ -475,34 +474,51 @@
                             <i class="fa-solid fa-gamepad"></i> MINI GAME
                         </div>
                         <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">김마뱀 피딩 시뮬레이터 🦎</h2>
-                        <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-2">밀웜을 먹여서 김마뱀을 쑥쑥 키워보세요! (이스터에그 숨겨진 점수 달성 시 서프라이즈 발생)</p>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-2">마뱀이의 상태를 살피며 맛있는 먹이를 주거나 쓰다듬어 주세요! 레벨이 오르면 멋지게 진화합니다.</p>
                     </div>
 
                     <!-- 게임 보드 판넬 -->
                     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-md max-w-xl mx-auto text-center relative">
                         <div class="flex justify-between items-center mb-4 text-xs">
-                            <span class="text-slate-400">포만도 레벨: <span id="game-level" class="text-brand font-bold">1</span></span>
-                            <span class="text-slate-400">먹은 밀웜 수: <span id="game-score" class="text-amber-500 font-bold">0</span>개</span>
+                            <span class="text-slate-400">성장 단계: <span id="game-level" class="text-brand font-bold">1</span> (Lv.<span id="game-lv-num">1</span>)</span>
+                            <span class="text-slate-400">누적 포만도: <span id="game-score" class="text-amber-500 font-bold">0</span> / 100</span>
                         </div>
 
                         <!-- 렌더링된 가상 마뱀 공간 -->
-                        <div class="h-44 flex items-center justify-center bg-slate-50 dark:bg-slate-950 rounded-2xl relative overflow-hidden mb-6 border border-slate-100 dark:border-slate-900">
-                            <!-- 주인공 마뱀 -->
-                            <div id="lizard-character" class="text-7xl transition-all duration-300 select-none cursor-pointer transform hover:scale-110 active:scale-95">
-                                🦎
+                        <div class="h-48 flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-950 rounded-2xl relative overflow-hidden mb-6 border border-slate-100 dark:border-slate-900 p-4">
+                            <!-- 마뱀이 상태 생각 풍선 -->
+                            <div id="lizard-status-bubble" class="absolute top-3 left-4 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm transition-all">
+                                💬 배고파요.. 꼬르륵
                             </div>
-                            <!-- 입벌리는 이펙트 메시지 -->
-                            <div id="feed-bubble" class="absolute top-6 right-12 bg-brand text-white text-xs px-2.5 py-1 rounded-xl opacity-0 transition-opacity pointer-events-none">
+
+                            <!-- 실시간 액션 피드백 말풍선 -->
+                            <div id="feed-bubble" class="absolute top-12 right-12 bg-brand text-white text-xs px-2.5 py-1 rounded-xl opacity-0 transition-all pointer-events-none transform translate-y-2 z-10">
                                 옴뇸뇸! 🐛
+                            </div>
+
+                            <!-- 주인공 마뱀 캐릭터 마크업 -->
+                            <div id="lizard-character" class="text-7xl transition-all duration-300 select-none cursor-pointer transform hover:scale-110 active:scale-95 my-auto">
+                                🦎
                             </div>
                         </div>
 
-                        <div class="flex justify-center gap-4">
-                            <button onclick="feedLizard()" class="bg-brand hover:bg-brand-hover text-white font-semibold px-6 py-3 rounded-xl transition-all shadow-md shadow-brand/10 hover:scale-105 active:scale-95 flex items-center gap-2 text-sm">
-                                🐛 밀웜 주기 (피딩)
-                            </button>
-                            <button onclick="petLizard()" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-all shadow-md hover:scale-105 active:scale-95 flex items-center gap-2 text-sm">
-                                👋 쓰다듬기 (힐링)
+                        <!-- 상호작용 컨트롤러 구역 -->
+                        <div class="space-y-4">
+                            <!-- 먹이 선택지 (메뉴 세분화) -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="feedLizard('worm')" class="bg-slate-100 dark:bg-slate-800 hover:bg-brand/10 dark:hover:bg-brand/20 border border-slate-200 dark:border-slate-700 hover:border-brand text-slate-800 dark:text-slate-200 font-medium p-3 rounded-xl transition-all text-xs flex flex-col items-center gap-1">
+                                    <span class="text-lg">🐛</span>
+                                    <span>일반 밀웜 (+1)</span>
+                                </button>
+                                <button onclick="feedLizard('cricket')" class="bg-slate-100 dark:bg-slate-800 hover:bg-amber-500/10 dark:hover:bg-amber-500/20 border border-slate-200 dark:border-slate-700 hover:border-amber-500 text-slate-800 dark:text-slate-200 font-medium p-3 rounded-xl transition-all text-xs flex flex-col items-center gap-1">
+                                    <span class="text-lg">🦗</span>
+                                    <span>특식 귀뚜라미 (+3)</span>
+                                </button>
+                            </div>
+                            
+                            <!-- 쓰다듬기 기능 -->
+                            <button onclick="petLizard()" class="w-full bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 font-semibold py-3 rounded-xl transition-all shadow-md active:scale-[0.99] flex items-center justify-center gap-2 text-sm">
+                                👋 부드럽게 쓰다듬기 (교감하기)
                             </button>
                         </div>
                     </div>
@@ -513,9 +529,9 @@
             <section class="py-16 border-t border-slate-100 dark:border-slate-900">
                 <div class="max-w-4xl mx-auto px-4">
                     <div class="text-center mb-12">
-                        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">클래스메이트 미니 방명록</h2>
+                        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">미니 방명록</h2>
                         <div class="w-12 h-1 bg-brand mx-auto mt-3 rounded-full"></div>
-                        <p class="text-slate-500 dark:text-slate-400 mt-4">SSAFY 첫주 방문 도장을 남겨보세요! 편안하고 긍정적인 인사 환영합니다.</p>
+                        <p class="text-slate-500 dark:text-slate-400 mt-4">안녕하세요 반갑습니다!</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
@@ -574,7 +590,7 @@
         
         <div class="max-w-2xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-white shadow-2xl relative">
             <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-2xl mx-auto flex items-center justify-center text-8xl mb-6 relative overflow-hidden" id="modal-art-box">
-                <!-- 이미지와 백그라운드 색이 동적으로 들어옴 -->
+                <!-- 이미지와 백그라운드 색이 동적으로 주입됨 -->
             </div>
             
             <span id="modal-tag" class="inline-block text-xs text-brand font-bold bg-brand/10 border border-brand/20 px-3 py-1 rounded-full mb-3">1컷. 멍충이</span>
@@ -586,6 +602,14 @@
                 <span id="modal-counter" class="text-xs text-slate-500 font-semibold">1 / 5</span>
                 <button onclick="navigateGallery(1)" class="w-10 h-10 rounded-full border border-slate-800 bg-slate-850 hover:bg-slate-800 text-slate-200 flex items-center justify-center transition-all"><i class="fa-solid fa-chevron-right"></i></button>
             </div>
+        </div>
+    </div>
+
+    <!-- 팝업 알림 토스트 (UI 편의기능 피드백 허브) -->
+    <div id="toast-notify" class="fixed bottom-6 right-6 z-[200] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 border border-slate-800 dark:border-slate-200">
+            <span class="text-brand text-base"><i class="fa-solid fa-circle-check"></i></span>
+            <p id="toast-message" class="text-xs sm:text-sm font-semibold tracking-tight">메시지 알림 내용</p>
         </div>
     </div>
 
@@ -631,20 +655,17 @@
         };
 
         function routeTo(hash) {
-            // 디폴트 해시 처리
             const activeHash = views[hash] ? hash : '#home';
 
-            // 모든 뷰 숨김 후 대상 활성화
             Object.keys(views).forEach(key => {
                 if (key === activeHash) {
                     views[key].classList.remove('hidden');
-                    window.scrollTo(0, 0); // 화면 최상단으로 전환
+                    window.scrollTo(0, 0); 
                 } else {
                     views[key].classList.add('hidden');
                 }
             });
 
-            // 네비게이션 현재 활성화 하이라이트 반영
             Object.keys(navLinks).forEach(key => {
                 if (navLinks[key]) {
                     if (key === activeHash) {
@@ -658,7 +679,6 @@
             });
         }
 
-        // 초기 로드 및 뒤로가기 대응 리스너 등록
         window.addEventListener('hashchange', () => {
             routeTo(window.location.hash);
         });
@@ -667,7 +687,6 @@
         const themeToggleBtn = document.getElementById('theme-toggle');
         const themeIcon = document.getElementById('theme-icon');
 
-        // 로컬스토리지 기반 이전 테마 복원
         if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
             themeIcon.className = "fa-solid fa-sun text-lg";
@@ -744,7 +763,7 @@
             initParticles();
         });
 
-        // --- 상단 스크롤 진행률 탐지 리스너 ---
+        // --- 상단 스크롤 진행률 탐지 ---
         window.addEventListener('scroll', () => {
             const scrollTop = window.scrollY || document.documentElement.scrollTop;
             const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -819,7 +838,6 @@
             const artBox = document.getElementById('modal-art-box');
             artBox.className = `w-56 h-56 sm:w-72 sm:h-72 rounded-2xl mx-auto flex items-center justify-center text-8xl mb-6 relative overflow-hidden ${item.bg}`;
             
-            // 모달 전용 마크업 세팅 (오프라인/미로딩 시 이모지 백업 활성화)
             artBox.innerHTML = `
                 <img src="${item.imgSrc}" alt="${item.title}" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300" onerror="this.style.opacity='0'">
                 <span class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">${item.emoji}</span>
@@ -943,49 +961,98 @@
             if (!isPlaying) togglePlay();
         });
 
-        // --- 김마뱀 피딩 시뮬레이터 로직 ---
+        // --- 김마뱀 피딩 시뮬레이터 고도화 로직 ---
         let lizardEatenCount = 0;
         let lizardLevel = 1;
-        const lizardCharacter = document.getElementById('lizard-character');
-        const feedBubble = document.getElementById('feed-bubble');
-        const gameScoreText = document.getElementById('game-score');
-        const gameLevelText = document.getElementById('game-level');
+        
+        const lizardQuotes = {
+            hungry: ["💬 배고파요.. 꼬르륵", "💬 주인의 손길을 기다리는 중", "💬 밀웜 주실 시간 아닌가요?"],
+            normal: ["💬 음~ 든든하네요", "💬 사육장 벽 타기 딱 좋은 날씨", "💬 기분이 좋아졌어요"],
+            full: ["💬 배가 빵빵해요! 꿀잠 자러 가야지", "💬 완전 대만족 🐉", "💬 주인님 최고! 최고!"]
+        };
 
-        function feedLizard() {
-            lizardEatenCount++;
+        function updateLizardStatusSpeech() {
+            const statusBubble = document.getElementById('lizard-status-bubble');
+            let pool = lizardQuotes.hungry;
+            
+            if (lizardEatenCount >= 12) {
+                pool = lizardQuotes.full;
+            } else if (lizardEatenCount >= 5) {
+                pool = lizardQuotes.normal;
+            }
+            
+            const randomMsg = pool[Math.floor(Math.random() * pool.length)];
+            statusBubble.textContent = randomMsg;
+        }
+
+        function feedLizard(foodType) {
+            const scoreBonus = foodType === 'cricket' ? 3 : 1;
+            const foodEmoji = foodType === 'cricket' ? '🦗' : '🐛';
+            
+            lizardEatenCount += scoreBonus;
+            
+            const character = document.getElementById('lizard-character');
+            const feedBubble = document.getElementById('feed-bubble');
+            const gameScoreText = document.getElementById('game-score');
+            const gameLevelText = document.getElementById('game-level');
+            const gameLvNum = document.getElementById('game-lv-num');
+
             gameScoreText.textContent = lizardEatenCount;
 
-            // 포만도 레벨 상승 시스템
-            if (lizardEatenCount % 5 === 0) {
-                lizardLevel++;
-                gameLevelText.textContent = lizardLevel;
-                lizardCharacter.textContent = lizardLevel >= 4 ? "🐉" : (lizardLevel >= 3 ? "🦖" : "🦎");
-                showToast(`축하합니다! 마뱀이가 든든하게 성장했습니다! (레벨 ${lizardLevel})`);
+            let currentLevelName = "아기 게코";
+            let currentEmoji = "🦎";
+
+            if (lizardEatenCount >= 100) {
+                lizardLevel = 3;
+                currentLevelName = "드래곤";
+                currentEmoji = "🐉";
+            } else if (lizardEatenCount >= 6) {
+                lizardLevel = 2;
+                currentLevelName = "늠름한 랩터";
+                currentEmoji = "🦖";
+            } else {
+                lizardLevel = 1;
+                currentLevelName = "아기 게코";
+                currentEmoji = "🦎";
             }
 
-            // 먹방 이펙트
-            feedBubble.textContent = "옴뇸뇸! 🐛";
-            feedBubble.classList.remove('opacity-0');
-            feedBubble.classList.add('opacity-100');
+            gameLevelText.textContent = currentLevelName;
+            gameLvNum.textContent = lizardLevel;
+            character.textContent = currentEmoji;
 
-            lizardCharacter.classList.add('scale-125');
+            feedBubble.textContent = `오물오물! ${foodEmoji} (+${scoreBonus})`;
+            feedBubble.classList.remove('opacity-0', 'translate-y-2');
+            feedBubble.classList.add('opacity-100', 'translate-y-0');
+
+            character.classList.add('scale-125', 'rotate-6');
+            
+            updateLizardStatusSpeech();
+
             setTimeout(() => {
-                feedBubble.classList.remove('opacity-100');
-                feedBubble.classList.add('opacity-0');
-                lizardCharacter.classList.remove('scale-125');
-            }, 800);
+                feedBubble.classList.remove('opacity-100', 'translate-y-0');
+                feedBubble.classList.add('opacity-0', 'translate-y-2');
+                character.classList.remove('scale-125', 'rotate-6');
+            }, 900);
         }
 
         function petLizard() {
-            feedBubble.textContent = "골골골.. 💚";
-            feedBubble.classList.remove('opacity-0');
-            feedBubble.classList.add('opacity-100');
-            lizardCharacter.classList.add('-rotate-12');
+            const character = document.getElementById('lizard-character');
+            const feedBubble = document.getElementById('feed-bubble');
+            
+            feedBubble.textContent = "골골골.. 💚 (기분 최고)";
+            feedBubble.classList.remove('opacity-0', 'translate-y-2');
+            feedBubble.classList.add('opacity-100', 'translate-y-0');
+            
+            character.classList.add('-rotate-12', 'translate-y-[-4px]');
+            
+            const petQuotes = ["💬 손길이 따뜻해요", "💬 집사 스킬이 늘었군요?", "💬 골골송 부르는 중"];
+            document.getElementById('lizard-status-bubble').textContent = petQuotes[Math.floor(Math.random() * petQuotes.length)];
+
             setTimeout(() => {
-                feedBubble.classList.remove('opacity-100');
-                feedBubble.classList.add('opacity-0');
-                lizardCharacter.classList.remove('-rotate-12');
-            }, 800);
+                feedBubble.classList.remove('opacity-100', 'translate-y-0');
+                feedBubble.classList.add('opacity-0', 'translate-y-2');
+                character.classList.remove('-rotate-12', 'translate-y-[-4px]');
+            }, 900);
         }
 
         // --- 방명록 데이터 & CRUD 연동 ---
@@ -1076,7 +1143,7 @@
             showToast("모든 방명록 데이터가 리셋되었습니다.");
         }
 
-        // --- 클립보드 복사 기법 ---
+        // --- 클립보드 복사 ---
         function copyToClipboard(actionText) {
             let textToCopy = "010-3039-7387"; 
             let confirmMsg = "천승환 님의 연락처가 클립보드에 복사되었습니다!";
@@ -1107,15 +1174,12 @@
 
         // --- 초기 로드 핸들러 통합 ---
         window.onload = function() {
-            // 라우터 초기 구동
             routeTo(window.location.hash || '#home');
 
-            // 캔버스 초기화
             resizeCanvas();
             initParticles();
             animateParticles();
 
-            // 방명록 초기화
             const stored = localStorage.getItem('bootcamp_guestbook');
             if (stored) {
                 comments = JSON.parse(stored);
