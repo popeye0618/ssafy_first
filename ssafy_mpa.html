@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSAFY 16기 | 천승환 포트폴리오</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome (아이콘 라이브러리) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 프리텐다드 폰트 적용 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#00C471', // 인프런 초록색
+                            hover: '#00a35d',
+                            light: '#eafbf3',
+                            dark: '#0b1f16'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00C471;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00a35d;
+        }
+        
+        /* 마뱀 흔들기 애니메이션 */
+        @keyframes wave {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(5deg); }
+        }
+        .animate-wave {
+            animation: wave 2.5s ease-in-out infinite;
+        }
+        
+        /* 펄스 애니메이션 */
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .8; transform: scale(1.03); }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 3s ease-in-out infinite;
+        }
+        
+        /* 페이지 전환 페이드인 효과 */
+        .page-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- 상단 스크롤 진행률 표시줄 -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-brand z-[60] transition-all duration-100" style="width: 0%;"></div>
+
+    <!-- 배경 파티클 캔버스 (은은한 백그라운드 디자인) -->
+    <canvas id="bg-particles" class="fixed inset-0 pointer-events-none z-0 opacity-40 dark:opacity-25"></canvas>
+
+    <!-- Navigation Bar (모든 페이지에 고정되는 공통 모듈) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-900 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="#home" class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white hover:text-brand transition-colors">
+                <span class="text-2xl animate-wave inline-block">🦎</span>
+                <span class="tracking-tight">DEV <span class="text-brand">천승환</span></span>
+            </a>
+            
+            <!-- MPA 데스크탑 네비게이션 (해시 기반 동적 이동/클래스 바인딩) -->
+            <nav class="hidden md:flex items-center gap-8 font-medium">
+                <a href="#home" id="nav-home" class="nav-link text-slate-600 dark:text-slate-400 hover:text-brand transition-colors py-1 border-b-2 border-transparent">홈</a>
+                <a href="#gallery" id="nav-gallery" class="nav-link text-slate-600 dark:text-slate-400 hover:text-brand transition-colors py-1 border-b-2 border-transparent">김마뱀 도감</a>
+                <a href="#guestbook" id="nav-guestbook" class="nav-link text-slate-600 dark:text-slate-400 hover:text-brand transition-colors py-1 border-b-2 border-transparent">방명록 & 놀이터</a>
+            </nav>
+
+            <!-- 컨트롤 단추 모음 (다크모드 토글러 포함) -->
+            <div class="flex items-center gap-3">
+                <!-- 다크모드/라이트모드 스위치 버튼 -->
+                <button id="theme-toggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all" title="테마 변경">
+                    <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                </button>
+                <a href="#guestbook" class="bg-brand hover:bg-brand-hover text-white px-4 py-2 rounded-full text-sm font-semibold shadow-md shadow-brand/10 hover:shadow-lg transition-all duration-300">
+                    인사 남기기
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- main 컨텐츠 홀더 (모든 가상 페이지가 렌더링되는 허브) -->
+    <main class="flex-grow z-10 relative pt-16">
+
+        <!-- ==============================================
+             [PAGE 1] HOME VIEW
+             ============================================== -->
+        <div id="view-home" class="page-view page-fade-in">
+            <!-- Hero Section -->
+            <section class="relative py-16 md:py-24 min-h-[75vh] flex items-center justify-center bg-gradient-to-b from-brand-light/20 dark:from-brand-dark/20 via-transparent to-transparent">
+                <div class="max-w-4xl mx-auto px-4 text-center z-10">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-light dark:bg-brand-dark/50 text-brand text-xs font-bold tracking-wider uppercase mb-6 border border-brand/10 animate-pulse-soft">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+                        SSAFY 16期 DEVELOPER
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight mb-8">
+                        안녕하세요! SSAFY 16기 서울 10반<br class="hidden sm:inline">
+                        백엔드 스프링 개발자 <span class="relative inline-block text-brand">
+                            천승환
+                            <span class="absolute bottom-1 left-0 w-full h-[6px] bg-brand/20 -z-10 rounded-full"></span>
+                        </span>입니다.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                        반갑습니다! SSAFY에서 한 학기 동안 함께 깊이 고민하고 성장할 클래스메이트 여러분.<br>
+                        까다로운 오류 코드 앞에서도 포기하지 않고 집요하게 문제의 뿌리를 파고드는 든든한 동료가 되겠습니다.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="#gallery" class="w-full sm:w-auto bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 font-semibold px-8 py-3.5 rounded-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            김마뱀 구경하기 <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <button onclick="copyToClipboard('천승환의 연락처 복사')" class="w-full sm:w-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 text-slate-700 dark:text-slate-300 font-semibold px-8 py-3.5 rounded-xl transition-all hover:bg-slate-50 dark:hover:bg-slate-800/50 flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-clone"></i> 연락처 복사하기
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Me Profile Card & Lo-Fi Music Player Section -->
+            <section class="py-16 bg-slate-50 dark:bg-slate-900/40 border-y border-slate-100 dark:border-slate-900">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                        
+                        <!-- 프로필 정보 카드 -->
+                        <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-8 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center gap-4 mb-6">
+                                    <div class="w-16 h-16 rounded-2xl bg-brand-light dark:bg-brand-dark/50 flex items-center justify-center text-3xl">
+                                        🧑‍💻
+                                    </div>
+                                    <div>
+                                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">천승환</h3>
+                                        <p class="text-brand text-sm font-medium">SSAFY 16기 클래스메이트 & 자바 스프링 예비 개발자</p>
+                                    </div>
+                                </div>
+
+                                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                                    경기도 부천시에 거주하며, SSAFY에서 동료분들과 함께 열린 의사소통을 주고받으며 의미 있는 웹 서비스를 완성하고 싶은 천승환입니다. 논리적이고 깔끔하게 설계된 백엔드 구조에 흥미가 깊어 스프링 생태계를 심도 있게 공부하고 있습니다. 조용하지만 확실하게 제 몫을 다하여 신뢰할 수 있는 품질의 안전한 서버 인프라를 만듭니다.
+                                </p>
+
+                                <!-- 핵심 키워드 배지 -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 flex items-start gap-3">
+                                        <span class="text-2xl mt-0.5">🦎</span>
+                                        <div>
+                                            <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm">김마뱀의 든든한 집사</h4>
+                                            <p class="text-xs text-slate-500 mt-1">반려 크레 도마뱀 '김마뱀'의 건강을 챙기듯 깨끗한 코드를 가꿉니다.</p>
+                                        </div>
+                                    </div>
+                                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-900 flex items-start gap-3">
+                                        <span class="text-2xl mt-0.5">🎧</span>
+                                        <div>
+                                            <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm">로파이 집중 매니아</h4>
+                                            <p class="text-xs text-slate-500 mt-1">집중이 필요할 때면 잔잔하고 조화로운 로파이 비트를 항상 켜둡니다.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 상세 인적사항 테이블 대용 그리드 -->
+                            <div class="border-t border-slate-100 dark:border-slate-800 pt-6 grid grid-cols-4 gap-2 text-center text-xs">
+                                <div>
+                                    <div class="text-slate-400 font-semibold uppercase">나이 / 거주지</div>
+                                    <div class="text-slate-900 dark:text-white font-bold mt-1">2000.11 (27세) <br><span class="text-xs text-slate-500 font-normal">부천시</span></div>
+                                </div>
+                                <div>
+                                    <div class="text-slate-400 font-semibold uppercase">주요 타겟</div>
+                                    <div class="text-slate-900 dark:text-white font-bold mt-1">Java / Spring</div>
+                                </div>
+                                <div>
+                                    <div class="text-slate-400 font-semibold uppercase">반려 메이트</div>
+                                    <div class="text-slate-900 dark:text-white font-bold mt-1">김마뱀 🦎</div>
+                                </div>
+                                <div>
+                                    <div class="text-slate-400 font-semibold uppercase">MBTI 성향</div>
+                                    <div class="text-slate-900 dark:text-white font-bold mt-1">ISTJ 💾</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 가상 로파이 코딩 플레이어 위젯 -->
+                        <div class="lg:col-span-5 bg-slate-900 dark:bg-slate-950 text-white p-8 rounded-2xl shadow-xl flex flex-col justify-between relative overflow-hidden border border-slate-800/80">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-full blur-2xl"></div>
+                            
+                            <div class="z-10">
+                                <div class="flex items-center justify-between mb-8">
+                                    <span class="text-xs font-bold text-brand bg-brand-dark px-3 py-1 rounded-full uppercase tracking-wider">Coding Lo-fi</span>
+                                    <i class="fa-solid fa-music text-slate-500 animate-pulse-soft"></i>
+                                </div>
+
+                                <!-- 앨범아트 및 타이틀 정보 -->
+                                <div class="flex items-center gap-4 mb-6">
+                                    <div class="w-20 h-20 bg-slate-800 rounded-xl flex items-center justify-center relative overflow-hidden group border border-slate-700/50">
+                                        <div id="album-spin" class="absolute w-16 h-16 rounded-full border-4 border-double border-slate-700 flex items-center justify-center bg-slate-900">
+                                            <div class="w-4 h-4 bg-brand rounded-full"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 id="song-title" class="font-bold text-slate-100 text-base">클래스메이트 응원 로파이</h4>
+                                        <p id="song-artist" class="text-slate-400 text-xs mt-1">Playlist by 천승환</p>
+                                        <span class="inline-block mt-2 text-[10px] text-brand border border-brand/20 px-1.5 py-0.5 rounded">집중 사운드</span>
+                                    </div>
+                                </div>
+
+                                <!-- 실시간 이퀄라이저 막대 애니메이션 -->
+                                <div class="flex items-end justify-center gap-1 h-8 mb-6">
+                                    <div class="eq-bar w-1.5 bg-brand rounded-full transition-all duration-200" style="height: 10%;"></div>
+                                    <div class="eq-bar w-1.5 bg-brand rounded-full transition-all duration-200" style="height: 20%;"></div>
+                                    <div class="eq-bar w-1.5 bg-brand rounded-full transition-all duration-200" style="height: 40%;"></div>
+                                    <div class="eq-bar w-1.5 bg-brand rounded-full transition-all duration-200" style="height: 70%;"></div>
+                                    <div class="eq-bar w-1.5 bg-brand rounded-full transition-all duration-200" style="height: 50%;"></div>
+                                    <div class="eq-bar w-1.5 bg-brand rounded-full transition-all duration-200" style="height: 90%;"></div>
+                                    <div class="eq-bar w-1.5 bg-brand rounded-full transition-all duration-200" style="height: 30%;"></div>
+                                    <div class="eq-bar w-1.5 bg-brand rounded-full transition-all duration-200" style="height: 60%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- 플레이어 재생 관련 슬라이더 컨트롤 -->
+                            <div class="z-10">
+                                <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+                                    <span id="current-time">0:00</span>
+                                    <span id="total-time">2:30</span>
+                                </div>
+                                <div id="progress-container" class="w-full h-1.5 bg-slate-700 rounded-full cursor-pointer mb-6 relative">
+                                    <div id="progress-bar" class="h-full bg-brand rounded-full w-0 transition-all duration-100"></div>
+                                </div>
+
+                                <div class="flex items-center justify-center gap-6">
+                                    <button onclick="prevSong()" class="text-slate-400 hover:text-white transition-colors text-lg"><i class="fa-solid fa-backward-step"></i></button>
+                                    <button onclick="togglePlay()" id="play-btn" class="w-12 h-12 rounded-full bg-brand hover:bg-brand-hover text-white flex items-center justify-center transition-all shadow-md shadow-brand/20 hover:scale-105">
+                                        <i class="fa-solid fa-play text-lg ml-0.5" id="play-icon"></i>
+                                    </button>
+                                    <button onclick="nextSong()" class="text-slate-400 hover:text-white transition-colors text-lg"><i class="fa-solid fa-forward-step"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Value & Strengths -->
+            <section id="strengths" class="py-20 bg-white dark:bg-slate-950">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">My Value & Core</h2>
+                        <div class="w-12 h-1 bg-brand mx-auto mt-3 rounded-full"></div>
+                        <p class="text-slate-500 dark:text-slate-400 mt-4">개발에 임하는 천승환의 핵심 신념과 원동력입니다.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="group p-8 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-brand/40 hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+                            <div class="absolute -top-12 -right-12 w-32 h-32 bg-brand/5 rounded-full group-hover:scale-125 transition-transform duration-500"></div>
+                            <div class="w-12 h-12 rounded-xl bg-brand-light dark:bg-brand-dark/50 flex items-center justify-center text-brand mb-6 text-xl font-bold">
+                                <i class="fa-solid fa-hammer"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">1. 창작에서 오는 흥미와 즐거움</h3>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
+                                아무것도 없는 빈 코드 화면에서 상상해왔던 아키텍처를 하나씩 조립하고, 데이터 모델을 가꾸며 완성된 어플리케이션을 눈으로 확인하는 전 과정에 큰 가치와 즐거움을 느끼고 있습니다.
+                            </p>
+                        </div>
+
+                        <div class="group p-8 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-brand/40 hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+                            <div class="absolute -top-12 -right-12 w-32 h-32 bg-brand/5 rounded-full group-hover:scale-125 transition-transform duration-500"></div>
+                            <div class="w-12 h-12 rounded-xl bg-brand-light dark:bg-brand-dark/50 flex items-center justify-center text-brand mb-6 text-xl font-bold">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">2. 일상에서 마주하는 사소한 에러/불편의 해소</h3>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-sm sm:text-base">
+                                화려하게 튀는 기술보다는 실제 사람의 수고로움을 덜어주고, 프로세스를 조금 더 간편하고 편리하게 정돈하는 실용적인 개발을 할 때 가장 강한 희열과 소명의식을 가집니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 인터랙티브 타임라인 (SSAFY 16기 로드맵 & 목표) -->
+            <section class="py-20 bg-slate-50 dark:bg-slate-900/40 border-t border-slate-100 dark:border-slate-900">
+                <div class="max-w-4xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">SSAFY 16기 성장 타임라인</h2>
+                        <div class="w-12 h-1 bg-brand mx-auto mt-3 rounded-full"></div>
+                        <p class="text-slate-500 dark:text-slate-400 mt-4">1학기 과정 동안 승환이 달성하고자 하는 핵심 계획 단계입니다.</p>
+                    </div>
+
+                    <!-- 타임라인 컨테이너 -->
+                    <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-4 md:ml-32 space-y-12">
+                        <!-- 타임라인 1 -->
+                        <div class="relative pl-8 md:pl-12 group">
+                            <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-brand border-4 border-white dark:border-slate-950 group-hover:scale-125 transition-all"></span>
+                            <div class="absolute left-[-110px] top-1 hidden md:block text-right">
+                                <span class="font-bold text-slate-400 dark:text-slate-500 text-sm">Phase 01</span>
+                                <div class="text-xs text-brand font-bold">1학기 초반</div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm">
+                                <h4 class="font-bold text-slate-900 dark:text-white text-lg">자바 & 웹 아키텍처 기본 다지기</h4>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">
+                                    알고리즘 해결력을 탄탄히 갖춤과 동시에, 서블릿/Spring MVC 프레임워크의 동작 방식을 밑바닥 원리부터 완전히 이해하는 데 깊게 몰두합니다.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 타임라인 2 -->
+                        <div class="relative pl-8 md:pl-12 group">
+                            <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-700 border-4 border-white dark:border-slate-950 group-hover:scale-125 transition-all"></span>
+                            <div class="absolute left-[-110px] top-1 hidden md:block text-right">
+                                <span class="font-bold text-slate-400 dark:text-slate-500 text-sm">Phase 02</span>
+                                <div class="text-xs text-slate-400 dark:text-slate-500">1학기 중반</div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm">
+                                <h4 class="font-bold text-slate-900 dark:text-white text-lg">데이터베이스 연동 및 아키텍처 최적화</h4>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">
+                                    JPA 영속성 컨텍스트를 설계해 자바 모델과 SQL 테이블 관계를 융합하고, 대량 데이터 처리를 위한 성능 튜닝 및 인프라 설계에 집중합니다.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 타임라인 3 -->
+                        <div class="relative pl-8 md:pl-12 group">
+                            <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-700 border-4 border-white dark:border-slate-950 group-hover:scale-125 transition-all"></span>
+                            <div class="absolute left-[-110px] top-1 hidden md:block text-right">
+                                <span class="font-bold text-slate-400 dark:text-slate-500 text-sm">Phase 03</span>
+                                <div class="text-xs text-slate-400 dark:text-slate-500">1학기 종반</div>
+                            </div>
+                            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/60 dark:border-slate-800 shadow-sm">
+                                <h4 class="font-bold text-slate-900 dark:text-white text-lg">완성도 높은 통계형 최종 관문 프로젝트</h4>
+                                <p class="text-slate-500 dark:text-slate-400 text-sm mt-2">
+                                    SSAFY 동료 클래스메이트들과 함께 실제 세상의 작은 고충을 풀어나갈 수 있는 견고한 실전형 포트폴리오를 만들어내며 완주하겠습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==============================================
+             [PAGE 2] GALLERY VIEW (김마뱀 도감 전용 페이지)
+             ============================================== -->
+        <div id="view-gallery" class="page-view page-fade-in hidden">
+            <section class="py-16 bg-white dark:bg-slate-950">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-light dark:bg-brand-dark/50 text-brand text-2xl mb-3">🦎</div>
+                        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">김마뱀 성장 도감</h2>
+                        <div class="w-12 h-1 bg-brand mx-auto mt-3 rounded-full"></div>
+                        <p class="text-slate-500 dark:text-slate-400 mt-4">승환이와 매일 함께 동거동락하는 귀여운 크레스티드 게코 '김마뱀'의 리얼한 일상 사진 컬렉션입니다.</p>
+                    </div>
+
+                    <!-- 갤러리 그리드 리스트 (총 5컷) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6">
+                        
+                        <!-- 사진 1 -->
+                        <div onclick="openGallery(0)" class="group cursor-pointer bg-slate-50 dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 hover:border-brand hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                            <div class="aspect-square rounded-xl bg-gradient-to-tr from-green-100 to-emerald-200 overflow-hidden relative flex items-center justify-center text-5xl">
+                                <img src="images/lizard1.jpeg" alt="아기 김마뱀 시절" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300" onerror="this.style.display='none'">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-sm font-semibold z-10">
+                                    자세히 보기
+                                </div>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <span class="text-xs text-brand font-bold bg-brand-light dark:bg-brand-dark/30 px-2.5 py-0.5 rounded-full">1컷. 멍충이</span>
+                                <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm mt-2">멍충이 🦎</h4>
+                            </div>
+                        </div>
+
+                        <!-- 사진 2 -->
+                        <div onclick="openGallery(1)" class="group cursor-pointer bg-slate-50 dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 hover:border-brand hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                            <div class="aspect-square rounded-xl bg-gradient-to-tr from-slate-100 to-amber-100 overflow-hidden relative flex items-center justify-center text-5xl">
+                                <img src="images/lizard2.jpeg" alt="주인 반기기" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300" onerror="this.style.display='none'">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-sm font-semibold z-10">
+                                    자세히 보기
+                                </div>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <span class="text-xs text-brand font-bold bg-brand-light dark:bg-brand-dark/30 px-2.5 py-0.5 rounded-full">2컷. 주인 반기기</span>
+                                <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm mt-2">주인 반기기</h4>
+                            </div>
+                        </div>
+
+                        <!-- 사진 3 -->
+                        <div onclick="openGallery(2)" class="group cursor-pointer bg-slate-50 dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 hover:border-brand hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                            <div class="aspect-square rounded-xl bg-gradient-to-tr from-amber-100 to-orange-100 overflow-hidden relative flex items-center justify-center text-5xl">
+                                <img src="images/lizard3.jpg" alt="야무진 먹방" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300" onerror="this.style.display='none'">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-sm font-semibold z-10">
+                                    자세히 보기
+                                </div>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <span class="text-xs text-brand font-bold bg-brand-light dark:bg-brand-dark/30 px-2.5 py-0.5 rounded-full">3컷. 야무진 먹방</span>
+                                <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm mt-2">맛있는 사료 시간 🐛</h4>
+                            </div>
+                        </div>
+
+                        <!-- 사진 4 -->
+                        <div onclick="openGallery(3)" class="group cursor-pointer bg-slate-50 dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 hover:border-brand hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                            <div class="aspect-square rounded-xl bg-gradient-to-tr from-sky-100 to-indigo-100 overflow-hidden relative flex items-center justify-center text-5xl">
+                                <img src="images/lizard4.jpg" alt="숨바꼭질" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300" onerror="this.style.display='none'">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-sm font-semibold z-10">
+                                    자세히 보기
+                                </div>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <span class="text-xs text-brand font-bold bg-brand-light dark:bg-brand-dark/30 px-2.5 py-0.5 rounded-full">4컷. 숨바꼭질</span>
+                                <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm mt-2">숨바꼭질 👀</h4>
+                            </div>
+                        </div>
+
+                        <!-- 사진 5 -->
+                        <div onclick="openGallery(4)" class="group cursor-pointer bg-slate-50 dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800 hover:border-brand hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                            <div class="aspect-square rounded-xl bg-gradient-to-tr from-emerald-100 to-teal-100 overflow-hidden relative flex items-center justify-center text-5xl">
+                                <img src="images/lizard5.jpeg" alt="빼꼼" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300" onerror="this.style.display='none'">
+                                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-sm font-semibold z-10">
+                                    자세히 보기
+                                </div>
+                            </div>
+                            <div class="mt-4 text-center">
+                                <span class="text-xs text-brand font-bold bg-brand-light dark:bg-brand-dark/30 px-2.5 py-0.5 rounded-full">5컷. 빼꼼</span>
+                                <h4 class="font-bold text-slate-800 dark:text-slate-200 text-sm mt-2">빼꼼</h4>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==============================================
+             [PAGE 3] GUESTBOOK VIEW
+             ============================================== -->
+        <div id="view-guestbook" class="page-view page-fade-in hidden">
+            <!-- 미니게임 게이미피케이션 (김마뱀 키우기) -->
+            <section class="py-12 bg-gradient-to-b from-slate-50 to-white dark:from-slate-950 dark:to-slate-900">
+                <div class="max-w-4xl mx-auto px-4">
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 text-xs font-bold mb-3">
+                            <i class="fa-solid fa-gamepad"></i> MINI GAME
+                        </div>
+                        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">김마뱀 피딩 시뮬레이터 🦎</h2>
+                        <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-2">밀웜을 먹여서 김마뱀을 쑥쑥 키워보세요! (이스터에그 숨겨진 점수 달성 시 서프라이즈 발생)</p>
+                    </div>
+
+                    <!-- 게임 보드 판넬 -->
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-md max-w-xl mx-auto text-center relative">
+                        <div class="flex justify-between items-center mb-4 text-xs">
+                            <span class="text-slate-400">포만도 레벨: <span id="game-level" class="text-brand font-bold">1</span></span>
+                            <span class="text-slate-400">먹은 밀웜 수: <span id="game-score" class="text-amber-500 font-bold">0</span>개</span>
+                        </div>
+
+                        <!-- 렌더링된 가상 마뱀 공간 -->
+                        <div class="h-44 flex items-center justify-center bg-slate-50 dark:bg-slate-950 rounded-2xl relative overflow-hidden mb-6 border border-slate-100 dark:border-slate-900">
+                            <!-- 주인공 마뱀 -->
+                            <div id="lizard-character" class="text-7xl transition-all duration-300 select-none cursor-pointer transform hover:scale-110 active:scale-95">
+                                🦎
+                            </div>
+                            <!-- 입벌리는 이펙트 메시지 -->
+                            <div id="feed-bubble" class="absolute top-6 right-12 bg-brand text-white text-xs px-2.5 py-1 rounded-xl opacity-0 transition-opacity pointer-events-none">
+                                옴뇸뇸! 🐛
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center gap-4">
+                            <button onclick="feedLizard()" class="bg-brand hover:bg-brand-hover text-white font-semibold px-6 py-3 rounded-xl transition-all shadow-md shadow-brand/10 hover:scale-105 active:scale-95 flex items-center gap-2 text-sm">
+                                🐛 밀웜 주기 (피딩)
+                            </button>
+                            <button onclick="petLizard()" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-3 rounded-xl transition-all shadow-md hover:scale-105 active:scale-95 flex items-center gap-2 text-sm">
+                                👋 쓰다듬기 (힐링)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 미니 방명록 시스템 -->
+            <section class="py-16 border-t border-slate-100 dark:border-slate-900">
+                <div class="max-w-4xl mx-auto px-4">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white">클래스메이트 미니 방명록</h2>
+                        <div class="w-12 h-1 bg-brand mx-auto mt-3 rounded-full"></div>
+                        <p class="text-slate-500 dark:text-slate-400 mt-4">SSAFY 첫주 방문 도장을 남겨보세요! 편안하고 긍정적인 인사 환영합니다.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                        <!-- 방명록 등록 폼 -->
+                        <div class="md:col-span-5 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                            <h3 class="font-bold text-slate-800 dark:text-slate-100 mb-4 flex items-center gap-2">
+                                <i class="fa-regular fa-paper-plane text-brand"></i> 한마디 남기기
+                            </h3>
+                            <form id="comment-form" onsubmit="addComment(event)">
+                                <div class="mb-4">
+                                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">이름 또는 닉네임</label>
+                                    <input type="text" id="visitor-name" required placeholder="예: 홍길동 / 10반" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 dark:bg-slate-950 text-sm focus:outline-none focus:border-brand transition-all">
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">아바타 캐릭터 선택</label>
+                                    <div class="grid grid-cols-5 gap-2" id="avatar-selector">
+                                        <button type="button" onclick="selectAvatar('👾')" class="avatar-opt p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-lg text-center transition-all">👾</button>
+                                        <button type="button" onclick="selectAvatar('🚀')" class="avatar-opt p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-lg text-center transition-all">🚀</button>
+                                        <button type="button" onclick="selectAvatar('☕')" class="avatar-opt p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-lg text-center transition-all">☕</button>
+                                        <button type="button" onclick="selectAvatar('💻')" class="avatar-opt p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-lg text-center transition-all">💻</button>
+                                        <button type="button" onclick="selectAvatar('🍀')" class="avatar-opt p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-lg text-center transition-all">🍀</button>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">메시지 내용</label>
+                                    <textarea id="visitor-message" required rows="3" placeholder="예: 1학기 동안 같이 성장하며 완주해요!" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 dark:bg-slate-950 text-sm focus:outline-none focus:border-brand transition-all resize-none"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-brand hover:bg-brand-hover text-white font-bold py-3 rounded-xl shadow-md shadow-brand/10 hover:shadow-lg transition-all duration-300">
+                                    메시지 등록하기 
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- 방명록 리스트 -->
+                        <div class="md:col-span-7">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-bold text-slate-800 dark:text-slate-200">
+                                    남겨진 응원 메시지 (<span id="comment-count" class="text-brand">0</span>)
+                                </h3>
+                                <button onclick="clearComments()" class="text-xs text-slate-400 hover:text-red-500 transition-colors">전체 초기화</button>
+                            </div>
+                            <div id="comment-list" class="space-y-4 max-h-[360px] overflow-y-auto pr-1">
+                                <!-- 자바스크립트로 동적 로딩 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- 갤러리 모달 라이트박스 -->
+    <div id="gallery-modal" class="fixed inset-0 z-[100] bg-slate-950/90 hidden items-center justify-center p-4">
+        <button onclick="closeGallery()" class="absolute top-6 right-6 text-white text-3xl hover:text-brand transition-colors" title="닫기"><i class="fa-solid fa-xmark"></i></button>
+        
+        <div class="max-w-2xl w-full bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-white shadow-2xl relative">
+            <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-2xl mx-auto flex items-center justify-center text-8xl mb-6 relative overflow-hidden" id="modal-art-box">
+                <!-- 이미지와 백그라운드 색이 동적으로 들어옴 -->
+            </div>
+            
+            <span id="modal-tag" class="inline-block text-xs text-brand font-bold bg-brand/10 border border-brand/20 px-3 py-1 rounded-full mb-3">1컷. 멍충이</span>
+            <h3 id="modal-title" class="text-2xl font-extrabold text-slate-100 mb-4">멍충한 마뱀이 🦎</h3>
+            <p id="modal-desc" class="text-slate-400 text-sm leading-relaxed max-w-lg mx-auto">멍청해 보이는게 귀엽습니다.</p>
+            
+            <div class="flex items-center justify-between mt-8 max-w-xs mx-auto">
+                <button onclick="navigateGallery(-1)" class="w-10 h-10 rounded-full border border-slate-800 bg-slate-850 hover:bg-slate-800 text-slate-200 flex items-center justify-center transition-all"><i class="fa-solid fa-chevron-left"></i></button>
+                <span id="modal-counter" class="text-xs text-slate-500 font-semibold">1 / 5</span>
+                <button onclick="navigateGallery(1)" class="w-10 h-10 rounded-full border border-slate-800 bg-slate-850 hover:bg-slate-800 text-slate-200 flex items-center justify-center transition-all"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Outro / Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-16 border-t border-slate-800 z-10 relative">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <div class="text-3xl text-brand mb-6"><i class="fa-solid fa-seedling"></i></div>
+            <h3 class="text-xl font-bold text-white mb-2">"1학기 동안 잘 부탁드립니다."</h3>
+            <p class="text-slate-500 text-sm mb-10 max-w-md mx-auto">
+                함께 공부하며 유익한 인사이트를 아낌없이 나누고, 위트 있는 동료가 되겠습니다.
+            </p>
+
+            <div class="flex items-center justify-center gap-6 mb-10">
+                <a href="https://github.com/popeye0618" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-slate-800 hover:bg-brand hover:text-white transition-all flex items-center justify-center text-slate-300 shadow-md gap-2 px-4 hover:w-36 overflow-hidden group">
+                    <i class="fa-brands fa-github text-lg"></i>
+                    <span class="text-xs font-bold hidden group-hover:inline whitespace-nowrap">popeye0618</span>
+                </a>
+                <a href="#home" class="w-12 h-12 rounded-full bg-slate-800 hover:bg-brand hover:text-white transition-all flex items-center justify-center text-slate-300 shadow-md">
+                    <i class="fa-solid fa-arrow-up text-lg"></i>
+                </a>
+            </div>
+
+            <div class="border-t border-slate-850 pt-8 text-xs text-slate-600">
+                <p>&copy; 2026 천승환. All rights reserved. Designed for SSAFY Classmates.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Scripts -->
+    <script>
+        // --- SPA 내부 MPA 시뮬레이션 라우터 ---
+        const views = {
+            '#home': document.getElementById('view-home'),
+            '#gallery': document.getElementById('view-gallery'),
+            '#guestbook': document.getElementById('view-guestbook')
+        };
+
+        const navLinks = {
+            '#home': document.getElementById('nav-home'),
+            '#gallery': document.getElementById('nav-gallery'),
+            '#guestbook': document.getElementById('nav-guestbook')
+        };
+
+        function routeTo(hash) {
+            // 디폴트 해시 처리
+            const activeHash = views[hash] ? hash : '#home';
+
+            // 모든 뷰 숨김 후 대상 활성화
+            Object.keys(views).forEach(key => {
+                if (key === activeHash) {
+                    views[key].classList.remove('hidden');
+                    window.scrollTo(0, 0); // 화면 최상단으로 전환
+                } else {
+                    views[key].classList.add('hidden');
+                }
+            });
+
+            // 네비게이션 현재 활성화 하이라이트 반영
+            Object.keys(navLinks).forEach(key => {
+                if (navLinks[key]) {
+                    if (key === activeHash) {
+                        navLinks[key].classList.remove('text-slate-600', 'dark:text-slate-400', 'border-transparent');
+                        navLinks[key].classList.add('text-brand', 'dark:text-brand', 'border-brand');
+                    } else {
+                        navLinks[key].classList.remove('text-brand', 'dark:text-brand', 'border-brand');
+                        navLinks[key].classList.add('text-slate-600', 'dark:text-slate-400', 'border-transparent');
+                    }
+                }
+            });
+        }
+
+        // 초기 로드 및 뒤로가기 대응 리스너 등록
+        window.addEventListener('hashchange', () => {
+            routeTo(window.location.hash);
+        });
+
+        // --- 테마 제어 시스템 ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        // 로컬스토리지 기반 이전 테마 복원
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeIcon.className = "fa-solid fa-sun text-lg";
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeIcon.className = "fa-solid fa-moon text-lg";
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                themeIcon.className = "fa-solid fa-moon text-lg";
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                themeIcon.className = "fa-solid fa-sun text-lg";
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // --- 은은한 파티클 시스템 ---
+        const canvas = document.getElementById('bg-particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+                this.color = '#00C471';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor(window.innerWidth / 20), 60);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        // --- 상단 스크롤 진행률 탐지 리스너 ---
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('scroll-progress').style.width = `${progress}%`;
+        });
+
+        // --- 도마뱀 도감 마스터 데이터 ---
+        const lizardData = [
+            {
+                tag: "1컷. 멍충이",
+                title: "멍충이 🦎",
+                desc: "멍충하게 생긴 게 너무 귀엽습니다. 세상 편하게 휴식하는 김마뱀.",
+                bg: "bg-gradient-to-tr from-green-100 to-emerald-200",
+                emoji: "🦎",
+                imgSrc: "images/lizard1.jpeg"
+            },
+            {
+                tag: "2컷. 주인 반기기",
+                title: "주인 반기기 💤",
+                desc: "퇴근하고 현관문 소리가 들리면 어느새 저렇게 나와서 지긋이 쳐다보고 있습니다.",
+                bg: "bg-gradient-to-tr from-slate-100 to-amber-100",
+                emoji: "💤",
+                imgSrc: "images/lizard2.jpeg"
+            },
+            {
+                tag: "3컷. 야무진 먹방",
+                title: "맛있는 사료 시간 🐛",
+                desc: "특식 사료 영양제 죽을 입 주변에 묻혀주면 혀로 오물오물 맛있게 받아먹습니다.",
+                bg: "bg-gradient-to-tr from-amber-100 to-orange-100",
+                emoji: "🐛",
+                imgSrc: "images/lizard3.jpg"
+            },
+            {
+                tag: "4컷. 숨바꼭질",
+                title: "숨바꼭질 👀",
+                desc: "은신처 틈새나 모니터 뒤편에 들어가서 조용히 빼꼼 얼굴을 내미는 게 취미입니다.",
+                bg: "bg-gradient-to-tr from-sky-100 to-indigo-100",
+                emoji: "👀",
+                imgSrc: "images/lizard4.jpg"
+            },
+            {
+                tag: "5컷. 빼꼼",
+                title: "빼꼼 💚",
+                desc: "거실 바깥에서 부스럭거리는 작은 소리라도 나면 귀를 쫑긋 세우고 바깥 동향을 정찰하곤 합니다.",
+                bg: "bg-gradient-to-tr from-emerald-100 to-teal-100",
+                emoji: "💚",
+                imgSrc: "images/lizard5.jpeg"
+            }
+        ];
+
+        let activeLizardIdx = 0;
+
+        function openGallery(index) {
+            activeLizardIdx = index;
+            updateModalContent();
+            const modal = document.getElementById('gallery-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGallery() {
+            const modal = document.getElementById('gallery-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function updateModalContent() {
+            const item = lizardData[activeLizardIdx];
+            const artBox = document.getElementById('modal-art-box');
+            artBox.className = `w-56 h-56 sm:w-72 sm:h-72 rounded-2xl mx-auto flex items-center justify-center text-8xl mb-6 relative overflow-hidden ${item.bg}`;
+            
+            // 모달 전용 마크업 세팅 (오프라인/미로딩 시 이모지 백업 활성화)
+            artBox.innerHTML = `
+                <img src="${item.imgSrc}" alt="${item.title}" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300" onerror="this.style.opacity='0'">
+                <span class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">${item.emoji}</span>
+            `;
+
+            document.getElementById('modal-tag').textContent = item.tag;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-desc').textContent = item.desc;
+            document.getElementById('modal-counter').textContent = `${activeLizardIdx + 1} / ${lizardData.length}`;
+        }
+
+        function navigateGallery(direction) {
+            activeLizardIdx += direction;
+            if (activeLizardIdx < 0) {
+                activeLizardIdx = lizardData.length - 1;
+            } else if (activeLizardIdx >= lizardData.length) {
+                activeLizardIdx = 0;
+            }
+            updateModalContent();
+        }
+
+        // --- 플레이리스트 오디오 정보 시뮬레이터 ---
+        const playlist = [
+            { title: "클래스메이트 응원 로파이", artist: "Playlist by 천승환", emoji: "🎧" },
+            { title: "스프링 디버깅 집중 비트", artist: "Lo-Fi Beats Collective", emoji: "💻" },
+            { title: "비오는 오후의 SSAFY 카페", artist: "Acoustic Harmony", emoji: "☕" }
+        ];
+
+        let currentTrackIdx = 0;
+        let isPlaying = false;
+        let trackTimer = null;
+        let elapsedSeconds = 0;
+        const totalDuration = 150; 
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            const playIcon = document.getElementById('play-icon');
+            const albumSpin = document.getElementById('album-spin');
+
+            if (isPlaying) {
+                playIcon.className = "fa-solid fa-pause text-lg";
+                albumSpin.classList.add('animate-spin');
+                startTimer();
+                showToast("집중 코딩 비트를 재생합니다!");
+            } else {
+                playIcon.className = "fa-solid fa-play text-lg ml-0.5";
+                albumSpin.classList.remove('animate-spin');
+                clearInterval(trackTimer);
+                animateEqualizer(false);
+            }
+        }
+
+        function startTimer() {
+            clearInterval(trackTimer);
+            animateEqualizer(true);
+            trackTimer = setInterval(() => {
+                elapsedSeconds++;
+                if (elapsedSeconds >= totalDuration) {
+                    elapsedSeconds = 0;
+                    nextSong();
+                }
+                updateProgressBar();
+            }, 1000);
+        }
+
+        function updateProgressBar() {
+            const progressPercent = (elapsedSeconds / totalDuration) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('current-time').textContent = formatTime(elapsedSeconds);
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        function nextSong() {
+            currentTrackIdx = (currentTrackIdx + 1) % playlist.length;
+            loadTrack();
+        }
+
+        function prevSong() {
+            currentTrackIdx = (currentTrackIdx - 1 + playlist.length) % playlist.length;
+            loadTrack();
+        }
+
+        function loadTrack() {
+            const track = playlist[currentTrackIdx];
+            document.getElementById('song-title').textContent = track.title;
+            document.getElementById('song-artist').textContent = track.artist;
+            elapsedSeconds = 0;
+            updateProgressBar();
+            if (isPlaying) {
+                startTimer();
+            }
+        }
+
+        function animateEqualizer(play) {
+            const bars = document.querySelectorAll('.eq-bar');
+            bars.forEach(bar => {
+                if (play) {
+                    const randomHeight = Math.floor(Math.random() * 80) + 15;
+                    bar.style.height = `${randomHeight}%`;
+                } else {
+                    bar.style.height = '10%';
+                }
+            });
+            if (play && isPlaying) {
+                setTimeout(() => animateEqualizer(true), 250);
+            }
+        }
+
+        document.getElementById('progress-container').addEventListener('click', function(e) {
+            const rect = this.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const width = rect.width;
+            const percentage = clickX / width;
+            elapsedSeconds = Math.floor(percentage * totalDuration);
+            updateProgressBar();
+            if (!isPlaying) togglePlay();
+        });
+
+        // --- 김마뱀 피딩 시뮬레이터 로직 ---
+        let lizardEatenCount = 0;
+        let lizardLevel = 1;
+        const lizardCharacter = document.getElementById('lizard-character');
+        const feedBubble = document.getElementById('feed-bubble');
+        const gameScoreText = document.getElementById('game-score');
+        const gameLevelText = document.getElementById('game-level');
+
+        function feedLizard() {
+            lizardEatenCount++;
+            gameScoreText.textContent = lizardEatenCount;
+
+            // 포만도 레벨 상승 시스템
+            if (lizardEatenCount % 5 === 0) {
+                lizardLevel++;
+                gameLevelText.textContent = lizardLevel;
+                lizardCharacter.textContent = lizardLevel >= 4 ? "🐉" : (lizardLevel >= 3 ? "🦖" : "🦎");
+                showToast(`축하합니다! 마뱀이가 든든하게 성장했습니다! (레벨 ${lizardLevel})`);
+            }
+
+            // 먹방 이펙트
+            feedBubble.textContent = "옴뇸뇸! 🐛";
+            feedBubble.classList.remove('opacity-0');
+            feedBubble.classList.add('opacity-100');
+
+            lizardCharacter.classList.add('scale-125');
+            setTimeout(() => {
+                feedBubble.classList.remove('opacity-100');
+                feedBubble.classList.add('opacity-0');
+                lizardCharacter.classList.remove('scale-125');
+            }, 800);
+        }
+
+        function petLizard() {
+            feedBubble.textContent = "골골골.. 💚";
+            feedBubble.classList.remove('opacity-0');
+            feedBubble.classList.add('opacity-100');
+            lizardCharacter.classList.add('-rotate-12');
+            setTimeout(() => {
+                feedBubble.classList.remove('opacity-100');
+                feedBubble.classList.add('opacity-0');
+                lizardCharacter.classList.remove('-rotate-12');
+            }, 800);
+        }
+
+        // --- 방명록 데이터 & CRUD 연동 ---
+        let comments = [];
+        let selectedAvatarEmoji = "👾";
+
+        const defaultComments = [
+            { name: "SSAFY 강사님", avatar: "🚀", message: "한 학기 동안 열정 가득 공부해서 멋진 스프링 백엔드 설계자로 도약해 보기를 응원합니다!", date: "2026. 07. 10" },
+            { name: "김서울 (옆자리 동기)", avatar: "🍀", message: "김마뱀 진짜 심쿵이네요! 다음에 자바 스프링 스터디 정보 공유하며 친하게 지내요.", date: "2026. 07. 11" }
+        ];
+
+        function selectAvatar(emoji) {
+            selectedAvatarEmoji = emoji;
+            const buttons = document.querySelectorAll('.avatar-opt');
+            buttons.forEach(btn => {
+                if (btn.textContent === emoji) {
+                    btn.classList.add('border-brand', 'bg-brand-light', 'text-brand');
+                } else {
+                    btn.classList.remove('border-brand', 'bg-brand-light', 'text-brand');
+                }
+            });
+        }
+
+        function renderComments() {
+            const listContainer = document.getElementById('comment-list');
+            listContainer.innerHTML = '';
+            document.getElementById('comment-count').textContent = comments.length;
+
+            if (comments.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-12 text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-slate-900/40">
+                        <i class="fa-regular fa-comments text-4xl mb-3 block"></i>
+                        첫 방명록 댓글의 주인공이 되어주세요!
+                    </div>
+                `;
+                return;
+            }
+
+            [...comments].reverse().forEach(cmt => {
+                const commentEl = document.createElement('div');
+                commentEl.className = "bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex gap-3 transition-all hover:border-slate-300 dark:hover:border-slate-700";
+                commentEl.innerHTML = `
+                    <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-950 flex items-center justify-center text-xl flex-shrink-0">
+                        ${cmt.avatar || '👾'}
+                    </div>
+                    <div class="flex-grow">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-slate-850 dark:text-slate-100 text-sm">${cmt.name}</span>
+                            <span class="text-[10px] text-slate-400">${cmt.date}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${cmt.message}</p>
+                    </div>
+                `;
+                listContainer.appendChild(commentEl);
+            });
+        }
+
+        function addComment(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('visitor-name');
+            const messageInput = document.getElementById('visitor-message');
+            
+            if (!nameInput.value.trim() || !messageInput.value.trim()) return;
+
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}. ${String(now.getMonth() + 1).padStart(2, '0')}. ${String(now.getDate()).padStart(2, '0')}`;
+
+            const newCmt = {
+                name: nameInput.value.trim(),
+                avatar: selectedAvatarEmoji,
+                message: messageInput.value.trim(),
+                date: dateStr
+            };
+
+            comments.push(newCmt);
+            localStorage.setItem('bootcamp_guestbook', JSON.stringify(comments));
+            renderComments();
+
+            nameInput.value = '';
+            messageInput.value = '';
+            showToast("방명록에 따뜻한 인사가 등록되었습니다!");
+        }
+
+        function clearComments() {
+            comments = [];
+            localStorage.removeItem('bootcamp_guestbook');
+            renderComments();
+            showToast("모든 방명록 데이터가 리셋되었습니다.");
+        }
+
+        // --- 클립보드 복사 기법 ---
+        function copyToClipboard(actionText) {
+            let textToCopy = "010-3039-7387"; 
+            let confirmMsg = "천승환 님의 연락처가 클립보드에 복사되었습니다!";
+
+            const tempInput = document.createElement("input");
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            showToast(confirmMsg);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notify');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // --- 초기 로드 핸들러 통합 ---
+        window.onload = function() {
+            // 라우터 초기 구동
+            routeTo(window.location.hash || '#home');
+
+            // 캔버스 초기화
+            resizeCanvas();
+            initParticles();
+            animateParticles();
+
+            // 방명록 초기화
+            const stored = localStorage.getItem('bootcamp_guestbook');
+            if (stored) {
+                comments = JSON.parse(stored);
+            } else {
+                comments = [...defaultComments];
+                localStorage.setItem('bootcamp_guestbook', JSON.stringify(comments));
+            }
+            renderComments();
+            selectAvatar('👾');
+        };
+    </script>
+</body>
+</html>
